@@ -1,0 +1,34 @@
+
+/* Only loaded by the brand story. */
+@media (prefers-reduced-motion:no-preference) {
+  .promise {position:relative;isolation:isolate;overflow:hidden;background-color:#765448}
+  .promise::before {
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:inherit;transform:scale(1.02);
+  }
+  @supports (animation-timeline:view()) {
+    .promise::before {
+      animation:ritual-pan linear both;
+      animation-timeline:view();
+    }
+    @keyframes ritual-pan {
+      from {transform:translateY(-4%) scale(1.1)}
+      to {transform:translateY(4%) scale(1.1)}
+    }
+  }
+  .values>div+div>div {position:relative}
+  .values>div+div>div::before {
+    content:"";position:absolute;inset:-1px 0 auto;height:2px;
+    background:var(--brand);transform-origin:left;
+    transform:scaleX(0);transition:transform .45s ease;
+  }
+  .values>div+div>div:hover::before {transform:scaleX(1)}
+  .values h3 {transition:translate .35s ease}
+  .values>div+div>div:hover h3 {translate:0 -4px}
+  .promise a,.brand-contact>a {transition:translate .3s ease}
+  .promise a:is(:hover,:focus-visible),.brand-contact>a:is(:hover,:focus-visible) {translate:5px 0}
+  @media (hover:hover) {
+    #texture,#lifestyle {transition:scale .75s ease,clip-path .75s ease;clip-path:inset(0)}
+    #texture:hover,#lifestyle:hover {scale:1.045;clip-path:inset(2.16%)}
+  }
+}

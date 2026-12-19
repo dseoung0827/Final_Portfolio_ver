@@ -1,0 +1,83 @@
+.support{--ink:#794f40;--rule:1px solid #d8c0b6;margin-top:clamp(36px,4vw,76px);font-size:clamp(15px,1.06vw,20px);word-break:keep-all;overflow-wrap:anywhere}
+#shop .support :is(.book,.guides,.request,.more-help) h2{font:400 clamp(25px,2.24vw,43px)/1.4 NanumMyeongjo,serif;color:var(--ink);letter-spacing:-.04em}
+.support small{color:#905e4e;font:500 .8em Paperlogy;letter-spacing:.15em;display:block;margin-bottom:1.5em}
+.book,.request{display:grid;grid-template-columns:52% 48%;background:#f4e5db}
+.book img{width:100%;height:100%;object-fit:cover;min-height:330px}
+.book>div{padding:4vw;align-self:center}
+#shop .support :is(.book,.request) p{line-height:1.8;margin:1em 0}
+.files,.faq-tools,.faq-tools>div,.faq-tools label,.more-help,.request dialog>div{display:flex;align-items:center}
+.files{gap:10px;margin-top:2em}
+#shop .files a,.faq-tools button,#shop .support .cta,.request dialog button{background:transparent;text-align:center;border:1px solid #a98173;padding:.8em 1.3em;font-size:.95em;transition:background-color .18s,color .18s}
+#shop .files a:hover,#shop .support .cta,.faq-tools button:is(:hover,[aria-pressed=true]),.request dialog button:hover{background:var(--brand);border-color:var(--brand);color:white}
+#shop .support .cta:hover{background:#946756}
+.guides{margin:clamp(60px,6vw,116px) 0 3em}
+.guides>div{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:2em}
+.guides img{display:block;width:100%;height:clamp(220px,21vw,395px);object-fit:contain;background:white}
+.guides h3{font:400 1.5em NanumMyeongjo,serif;color:var(--ink);margin:1em 0}
+.guides .files{margin:0}
+#shop .guides .files a{flex:1;padding:.8em .2em}
+#shop .note{border-top:var(--rule);padding-top:2em;font-size:.9em;line-height:1.8}
+#shop .note a,#shop .support .source{display:inline-block;color:var(--ink);border-bottom:1px solid;padding-bottom:.15em}
+.faq-tools,.more-help{justify-content:space-between;gap:22px;flex-wrap:wrap}
+.faq-tools>div{gap:8px}
+.faq-tools label{padding:.7em 0;border-bottom:1px solid #936e61;gap:12px}
+#shop .faq-tools input{outline:none;width:14em}
+.faq-tools label:focus-within{box-shadow:0 1px var(--ink)}
+.questions{margin-top:1.5em;border-top:1px solid #936e61}
+.questions details{border-bottom:var(--rule)}
+.questions summary{display:grid;grid-template-columns:17% 1fr 32px;align-items:center;font-size:1.12em;line-height:1.5;padding:1.5em .8em;cursor:pointer}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary span{font-size:.85em;color:#905e4e}
+.questions summary:after{content:'+';text-align:center;font:300 26px Arial;color:var(--ink)}
+.questions details[open] summary:after{content:'−'}
+.questions summary:hover,.questions details[open] summary{color:var(--ink)}
+#shop .questions details p{background:#f4e5db;line-height:1.85;padding:1.8em 7% 1.8em 18%}
+.questions [role=status]{padding:3em 0;text-align:center}
+.more-help{background:#f4e5db;padding:4vw;margin-top:4em}
+#shop .support .more-help h2{font-size:1.45em}
+.support .source{margin-top:1.3em;font-size:.9em}
+.request{background:none;grid-template-columns:35% 1fr;gap:3em 8%}
+.request section{padding:2em;background:#f4e5db;align-self:start}
+.request form{display:grid;gap:1.5em}
+.request label{font-weight:500}
+#shop .request :is(select,input,textarea){display:block;width:100%;box-sizing:border-box;border:1px solid #ba9e93;padding:1em;margin-top:.7em;font:400 1em/1.55 Paperlogy,sans-serif;background:#fffaf6;color:inherit;resize:vertical;border-radius:0}
+.request output{text-align:right;font-size:.82em;margin-top:-1em}
+.request dialog{background:#fff4ed;border:0;width:min(86vw,620px);max-height:85dvh;box-sizing:border-box;padding:clamp(22px,3vw,48px);color:inherit}
+.request dialog::backdrop{background:#38241877}
+.request dialog>div{gap:10px}
+.request dialog button{flex:1}
+.request dt{color:var(--ink);padding-top:1em;border-top:var(--rule)}
+.request dd{margin:.5em 0 1em;white-space:pre-wrap}
+.request [role=status]{grid-column:1/-1;text-align:center;color:var(--ink)}
+@media(max-width:1050px){
+ .faq-tools{align-items:stretch;flex-direction:column}
+ #shop .faq-tools input{width:100%}
+ .request{grid-template-columns:1fr;gap:32px}
+ .faq-tools button{flex:1;padding:.85em 0}
+}
+@media(max-width:760px){
+ .book,.guides>div{grid-template-columns:1fr}
+ .book img{min-height:0;aspect-ratio:1.8}
+ .book>div,.request section,.more-help{padding:26px 6%}
+ .guides>div{gap:40px}
+ #shop .files a{padding:.85em .35em;flex:1}
+ .faq-tools>div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+ .questions summary{grid-template-columns:1fr 30px;gap:5px;padding:1.2em 28px 1.2em 0;font-size:1.05em}
+ .questions summary span{grid-column:1/-1}
+ #shop .questions details p{padding:1.4em 2em 1.4em 1em}
+ .request dialog button,#shop .request dialog .cta{padding:.85em .3em}
+ .request textarea{scroll-margin-bottom:120px}
+ .request form{padding-right:22px}
+}
+@media(max-width:380px){.inquiry-page #shop h1{font-size:31px}}
+@media(prefers-reduced-motion:reduce){.support *{transition:none!important}}
+
+#shop .categories a[aria-disabled="true"],
+#shop .categories a[aria-disabled="true"]:hover,
+#shop .categories a[aria-disabled="true"]:active {
+  color:#897970;
+  background:transparent;
+  border-color:#777;
+  cursor:default;
+  z-index:0;
+}

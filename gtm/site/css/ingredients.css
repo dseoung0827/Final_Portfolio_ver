@@ -1,0 +1,14 @@
+.ingredients-page .categories{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ingredients-page #shop .categories a{font-size:clamp(14px,1.15vw,22px);padding:6px 3px;text-align:center;word-break:keep-all}
+.ingredients-page #shop h1{overflow-wrap:anywhere}
+.ingredients-page .shop-title{gap:24px}
+.ingredients-page #shop .shop-title p{max-width:30%;text-wrap:balance}
+.ingredients-page #shop .shop-title span{overflow-wrap:anywhere}
+@media(max-width:1000px){
+ .ingredients-page .categories{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ingredients-page #shop .shop-title p{max-width:none}
+}
+@media(max-width:480px){
+ .ingredients-page #shop .categories a{font-size:12px}
+ .ingredients-page #shop h1{font-size:clamp(24px,7.4vw,32px)}
+}

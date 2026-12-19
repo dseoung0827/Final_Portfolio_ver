@@ -1,0 +1,63 @@
+#news {--ink:#764e40;--rule:1px solid #d5bdb1;font-size:clamp(15px,1.05vw,20px);word-break:keep-all;overflow-wrap:anywhere}
+#news .news-lead {display:grid;grid-template-columns:52% 48%;background:#f4e5db}
+.news-photo {margin:0;position:relative;min-width:0}
+.news-photo img {display:block;width:100%;height:100%;object-fit:cover}
+.news-photo figcaption {position:absolute;bottom:0;left:0;background:#33261fc4;color:white;padding:8px 12px;font-size:12px}
+.news-lead .news-photo {min-height:clamp(330px,27vw,515px)}
+.news-lead img {position:absolute;inset:0}
+.news-lead>div {align-self:center;padding:clamp(36px,4.3vw,82px)}
+.news-meta,.news-controls,.news-controls>div,.news-controls label,.read-story {display:flex;align-items:center}
+.news-meta {gap:18px;font-size:.9em}
+.news-meta span,.news-list span,.news-neighbors span {color:#905e4e;font-weight:500}
+#news time {color:#71645e;font-size:.94em}
+.news-meta time {border-left:1px solid #bea294;padding-left:18px}
+#news h2 {font:400 clamp(30px,2.35vw,45px)/1.45 NanumMyeongjo,serif;letter-spacing:-.04em;color:var(--ink);margin:.56em 0}
+#news p {line-height:1.85}
+.read-story,#news .original {width:fit-content;gap:22px;border-bottom:1px solid;padding-bottom:6px;margin-top:2em;font-size:.92em}
+.news-controls {justify-content:space-between;gap:24px;margin:clamp(50px,5vw,94px) 0 24px}
+.news-controls>div {gap:8px}
+.news-controls button {min-width:6em;padding:.7em 1em;border:1px solid #ae9186;transition:background-color .2s,color .2s}
+.news-controls button:is(:hover,[aria-pressed=true]),#shop .news-back:hover {background:#C09182;color:white;border-color:#C09182}
+.news-controls label {border-bottom:1px solid #927366;gap:10px;padding:10px 0;width:min(26%,340px)}
+.news-controls label:focus-within {border-color:#613426}
+#news input {width:100%;outline:none;font-size:.94em}
+.news-list,.news-story,.news-neighbors {border-top:1px solid #936e61}
+.news-list a,.news-neighbors a {display:grid;align-items:center;gap:2vw;padding:1.6em 1vw;border-bottom:var(--rule);grid-template-columns:12% 1fr auto 32px}
+.news-list strong {font-size:1.14em;font-weight:500}
+.news-list p {padding:4em 0;text-align:center;border-bottom:var(--rule)}
+#news a:is(:hover,:focus-visible) {color:var(--ink)}
+#news a svg {transition:transform .24s}
+#news a:hover svg {transform:translateX(5px)}
+.news-story header {padding:2.4em 0;text-align:center;border-bottom:var(--rule)}
+.news-story .news-meta {justify-content:center}
+#news .news-story h2 {margin-bottom:0}
+.news-copy {width:min(100%,970px);margin:3em auto 4em;text-align:center}
+#news .news-copy p {text-align:left;margin:0 auto 2em}
+.news-copy .news-photo img {height:auto;max-height:75vh;object-fit:contain}
+.news-copy .news-photo {background:#f4e5db}
+.news-gallery {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:center}
+.news-gallery img {width:100%;display:block}
+.news-gallery:empty {display:none}
+#news .original {display:inline-block}
+.news-neighbors a {grid-template-columns:12% 1fr 32px}
+#news .news-back {display:block;text-align:center;border:1px solid #ae9186;margin:3em auto 0;width:min(260px,100%);padding:.9em 0}
+@media(max-width:900px){
+ #news .news-lead {grid-template-columns:1fr}
+ .news-lead .news-photo {min-height:0;aspect-ratio:1.85}
+ .news-lead>div {padding:30px 6%}
+ .news-controls {flex-direction:column;align-items:stretch;gap:12px}
+ .news-controls label {width:auto}
+ .news-controls button {flex:1;min-width:0;padding:.8em .2em}
+ .news-list a {grid-template-columns:auto 1fr 28px;gap:10px 16px;padding:22px 0}
+ .news-list strong {grid-column:1/3;grid-row:2}
+ .news-list svg {grid-column:3;grid-row:1/3}
+ .news-neighbors a {grid-template-columns:54px 1fr 24px}
+ .news-gallery {grid-template-columns:1fr}
+ #news h2 {font-size:clamp(24px,5vw,34px)}
+}
+@media(prefers-reduced-motion:reduce){#news a svg,.news-controls button {transition:none}}
+@media(max-width:900px){
+ .news-controls {padding-right:36px}
+ .news-controls button {font-size:clamp(13px,3.75vw,15px)}
+ .news-list a,.news-neighbors a {padding-right:34px}
+}

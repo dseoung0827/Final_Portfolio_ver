@@ -1,0 +1,42 @@
+#intro[hidden]{display:none}
+.portrait{position:relative;touch-action:pan-y}
+.portrait canvas,.tile canvas{inset:0;transform:none;width:100%;height:100%}
+.tile canvas{object-fit:cover}
+.replay{position:relative}
+.replay:after{content:'';position:absolute;width:7px;height:7px;background:#111;border-radius:50%;left:102%;top:1px;scale:0;transition:scale .28s}
+.replay:is(:hover,:focus-visible):after{scale:1;animation:hop .65s ease-in-out 2}
+@keyframes hop{50%{translate:0 -10px}}
+.arrow{isolation:isolate;transition:translate .32s}
+.arrow:before{content:'';position:absolute;inset:0;border-radius:50%;background:#111;scale:0;z-index:-1;transition:scale .32s cubic-bezier(.18,.9,.26,1.28)}
+.arrow:is(:hover,:focus-visible):before{scale:1.1}
+.arrow:is(:hover,:focus-visible):after{border-bottom-color:#fff;translate:0 1px;scale:.65}
+.grid>a{display:block;min-width:0}
+.grid h2:after{transition:transform .4s}
+.grid a:is(:hover,:focus-visible) h2:after{transform:rotate(45deg) translateX(2px)}
+.tile{isolation:isolate;transition:transform .45s cubic-bezier(.2,.7,.25,1)}
+.inspect .tile{transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)}
+.peek{position:absolute;inset:0;overflow:hidden;pointer-events:none;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .55s cubic-bezier(.2,.7,.2,1);background:#e4d5ca;display:grid;place-items:center}
+.inspect .peek{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+.grid a:nth-child(2) .peek{background:#e7e6e1}
+.grid a .peek img,.grid a:hover .peek img{position:static;width:90%;height:auto;transform:none;box-shadow:0 12px 22px #1d12151c}
+.peek:after{content:'VIEW ↗';position:absolute;bottom:7%;border-radius:50px;background:#111;color:white;letter-spacing:.09em;font:11px Arial;padding:10px 16px;opacity:0;transform:translateY(10px);transition:.3s}
+.inspect .peek:after{opacity:1;transform:none;transition-delay:.14s}
+.info h2{width:fit-content;position:relative}
+.info h2:after{content:'';position:absolute;left:0;right:0;bottom:-.18em;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.info article:is(:hover,:focus-within) h2:after{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){
+.ready .rise{opacity:0;transform:translateY(24px);transition:opacity .6s var(--delay),transform .8s cubic-bezier(.18,.78,.2,1) var(--delay)}
+.ready .rise.shown{opacity:1;transform:none}
+.ready .rise .tile{clip-path:inset(100% 0 0);transition:clip-path .8s cubic-bezier(.19,.9,.22,1) var(--delay),transform .4s}
+.ready .rise.shown .tile{clip-path:inset(0)}
+}
+@media(max-width:660px){.grid .tile{transition:none}.inspect .tile{transform:none}}
+.motion .peek{background:black;transition:clip-path .45s,background-color .32s}
+.motion .peek canvas{object-fit:contain}
+
+.grid a:nth-child(2) .tile>img{object-position:center}
+
+.grid a:nth-child(3) .tile img{object-position:center}.grid a:nth-child(3) .peek{background:#181818}.grid a:nth-child(3) .peek img{width:78%;max-height:88%;object-fit:contain}
+#works .grid .tile .peek img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;position:absolute;inset:0;box-shadow:none}
+
+#works .grid a:first-child .tile .peek img{object-position:91.5% center}

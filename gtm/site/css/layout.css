@@ -1,0 +1,14 @@
+/* 1920px viewport: 120px + 1680px + 120px */
+:root {
+  --gtm-gutter: max(6.25%, (100% - 1680px) / 2);
+  --gtm-width: calc(100% - 2 * var(--gtm-gutter));
+}
+.gtm .bar, .gtm .panel, #shop, body > header:not(.gtm) + main {
+  width: var(--gtm-width);
+  margin-inline: auto;
+}
+.fp, .concern, .experience, .ingredient, .trust, .ritual,
+.gtm-footer, body > header:not(.gtm) {
+  padding-inline: var(--gtm-gutter);
+}
+.hero .count { right: var(--gtm-gutter); }

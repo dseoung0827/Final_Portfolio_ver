@@ -1,0 +1,46 @@
+.ingredient {
+  container-type:inline-size;
+  padding-inline:max(6.25%, (100% - 1680px)/2);
+  background:#C09182;
+  color:#fff;
+  font-family:Paperlogy,sans-serif;
+  transition:background-color .35s,color .35s,box-shadow .35s;
+  box-shadow:inset 0 1px transparent,inset 0 -1px transparent;
+}
+.ingredient-inner {
+  --u:calc(100cqw / 1680);
+  display:grid;
+  grid-template-rows:calc(35 * var(--u)) calc(76 * var(--u)) calc(54 * var(--u)) calc(121 * var(--u));
+  padding-block:calc(52 * var(--u)) calc(53 * var(--u));
+}
+.ingredient :is(p,h2) {margin:0;align-self:start}
+.ingredient-label {font-weight:500;font-size:calc(24 * var(--u))}
+.ingredient h2 {font:700 calc(50 * var(--u))/normal NanumMyeongjo,serif;letter-spacing:.042em}
+.ingredient-summary {font-size:calc(20 * var(--u));font-weight:300;letter-spacing:.05em}
+.ingredient button {
+  text-align:left;
+  padding-left:calc(41 * var(--u));
+  font:400 calc(30 * var(--u))/normal Paperlogy,sans-serif;
+  color:#515151;
+  background:#fff;
+  transition:background-color .35s,color .35s,letter-spacing .3s;
+}
+.ingredient:has(button:is(:hover,:focus-visible)) {
+  background:#FFF4ED;
+  color:#745249;
+  box-shadow:inset 0 1px #C09182,inset 0 -1px #C09182;
+}
+.ingredient:has(button:is(:hover,:focus-visible)) button {
+  background:#C09182;
+  color:#fff;
+  font-weight:700;
+  letter-spacing:.05em;
+}
+@media(max-width:900px){
+  .ingredient {padding-inline:7%}
+  .ingredient-inner {padding-block:36px;grid-template-rows:auto;gap:10px}
+  .ingredient-label {font-size:clamp(13px,2vw,18px)}
+  .ingredient h2 {font-size:min(7.2vw,38px)}
+  .ingredient-summary {font-size:clamp(12px,2vw,16px);letter-spacing:.02em}
+  .ingredient button {margin-top:12px;font-size:clamp(16px,3vw,22px);padding:22px 18px}
+}

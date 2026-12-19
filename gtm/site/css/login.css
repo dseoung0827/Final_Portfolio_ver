@@ -1,0 +1,343 @@
+@font-face {
+  font-family: Paperlogy;
+  src: url(../fonts/300.woff2);
+  font-weight: 300;
+}
+@font-face {
+  font-family: Paperlogy;
+  src: url(../fonts/700.woff2);
+  font-weight: 700;
+}
+html:has(:is(#login, #join, #cart)[open]) {
+  overflow: hidden;
+}
+body:has(:is(#login, #join, #cart)[open]) .preview-controls {
+  display: none;
+}
+:is(#login, #join, #cart) {
+  --pad: clamp(20px, 6.13vw, 60px);
+  box-sizing: border-box;
+  width: min(100%, 980px);
+  max-width: none;
+  height: min(1080px, 100vh);
+  height: min(1080px, 100dvh);
+  max-height: none;
+  padding: 0 var(--pad);
+  border: 0;
+  background: #FFF4ED;
+  color: #515151;
+  font:
+    400 18px/normal Paperlogy,
+    sans-serif;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+:is(#login, #join, #cart)::backdrop {
+  background: rgb(0 0 0 / 30%);
+}
+:is(#login, #join, #cart) * {
+  box-sizing: border-box;
+}
+:is(#login, #join, #cart) img {
+  display: block;
+}
+:is(#login, #join, #cart) .layout {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: clamp(28px, 9.815dvh, 106px);
+}
+:is(#login, #join, #cart) .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(76px, 10.185dvh, 110px);
+  border-bottom: 1px solid #51515155;
+}
+:is(#login, #join, #cart) h1 {
+  font: 700 32px/normal Paperlogy;
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+:is(#login, #join, #cart) .dismiss {
+  padding: 8px;
+  margin-right: -8px;
+}
+:is(#login, #join, #cart) .middle {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vh, 44px) 0;
+  border-bottom: 1px solid #51515155;
+}
+:is(#login, #join, #cart) form {
+  width: min(100%, 693px);
+  min-width: 0;
+  position: relative;
+  top: 5px;
+  --space: clamp(22px, 3.704dvh, 40px);
+}
+:is(#login, #join, #cart) .social {
+  display: flex;
+  justify-content: center;
+  gap: 23px;
+}
+:is(#login, #join, #cart) .social img {
+  width: clamp(55px, 6.76dvh, 73px);
+}
+:is(#login, #join, #cart) .or {
+  height: clamp(74px, 12.222dvh, 132px);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+:is(#login, #join, #cart) .or:before,
+:is(#login, #join, #cart) .or:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #515151;
+}
+:is(#login, #join, #cart) input,
+:is(#login, #join, #cart) .submit {
+  display: block;
+  width: 100%;
+  height: 60px;
+  background: transparent;
+  border: 1px solid #515151;
+  color: inherit;
+  font:
+    500 18px/normal Paperlogy,
+    sans-serif;
+  letter-spacing: 0.05em;
+  padding: 0 30px;
+  border-radius: 0;
+}
+:is(#login, #join, #cart) input::placeholder {
+  color: #929292;
+  opacity: 1;
+}
+:is(#login, #join, #cart) .password {
+  position: relative;
+  margin: var(--space) 0;
+}
+:is(#login, #join, #cart) .password input {
+  padding-right: 80px;
+}
+:is(#login, #join, #cart) .eye {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 30px;
+}
+:is(#login, #join, #cart) .recover {
+  display: block;
+  height: 34px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid;
+  font: 300 18px/normal Paperlogy;
+  letter-spacing: 0.05em;
+}
+:is(#login, #join, #cart) .submit {
+  background: #c09181;
+  color: white;
+  border: none;
+  margin-top: clamp(18px, 2.778dvh, 30px);
+}
+:is(#login, #join, #cart) .submit:hover {
+  background-color: #745249;
+}
+:is(#login, #join, #cart) output {
+  position: absolute;
+  top: calc(100% + 9px);
+  display: block;
+  font-size: 14px;
+  color: #745249;
+}
+:is(#login, #join, #cart) :is(input, button):focus-visible {
+  outline: 2px solid #745249;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  :is(#login, #join, #cart) h1 {
+    font-size: 26px;
+  }
+  :is(#login, #join, #cart) .dismiss img {
+    width: 23px;
+  }
+  :is(#login, #join, #cart) .middle {
+    padding: 32px 0 60px;
+  }
+  :is(#login, #join, #cart) input,
+  :is(#login, #join, #cart) .submit {
+    height: 54px;
+    padding: 0 16px;
+    font-size: 16px;
+  }
+  :is(#login, #join, #cart) .eye {
+    right: 16px;
+  }
+  :is(#login, #join, #cart) .eye img {
+    width: 30px;
+  }
+  :is(#login, #join, #cart) .recover,
+  :is(#login, #join, #cart) .or {
+    font-size: 16px;
+  }
+}
+#join .password {
+  margin: clamp(18px, 2.8dvh, 30px) 0;
+}
+#join .to-login {
+  display: block;
+  margin: 24px auto 0;
+  font: 300 16px Paperlogy;
+}
+#join .to-login:hover {
+  color: #745249;
+}
+#join .middle {
+  padding: 40px 0 70px;
+}
+#cart {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+}
+#cart .heading {
+  height: 110px;
+}
+#cart .empty {
+  text-align: center;
+  margin: 0 auto;
+  width: min(420px, 100%);
+  padding-top: max(36px, calc(50dvh - 204px));
+}
+#cart h2 {
+  font: 700 28px/normal Paperlogy;
+  letter-spacing: 0;
+  margin: 0;
+  word-break: keep-all;
+}
+#cart .empty h2 {
+  min-height: 36px;
+  display: grid;
+  align-items: center;
+}
+#cart .empty p {
+  font: 300 20px/normal Paperlogy;
+  letter-spacing: 0;
+  margin: 14px 0 52px;
+  min-height: 26px;
+  display: grid;
+  align-items: center;
+  word-break: keep-all;
+}
+#cart .choose {
+  width: 100%;
+  height: 60px;
+  border: 1px solid #515151;
+  font: 700 20px/normal Paperlogy;
+}
+#cart .choose:is(:hover, :focus-visible) {
+  color: white;
+  background-color: #C09182;
+  border-color: #C09182;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #cart .choose {
+    transition: background-color .16s, border-color .16s, color .16s;
+  }
+}
+#cart .row button:hover {
+  color: white;
+  background: #745249;
+  border-color: #745249;
+}
+#cart .basket {
+  padding: 56px 0;
+}
+#cart .row,
+#cart .total {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #51515140;
+  padding: 22px 0;
+}
+#cart .row span,
+#cart .total strong {
+  margin-right: auto;
+}
+#cart .row button {
+  padding: 9px 12px;
+  border: 1px solid #515151;
+  font-size: 16px;
+}
+#cart .basket .choose {
+  margin-top: 32px;
+}
+#cart small {
+  display: block;
+  margin-top: 16px;
+  color: #745249;
+}
+@media (max-width: 600px) {
+  #cart .heading {
+    height: 80px;
+  }
+  #cart .empty {
+    padding-top: max(32px, calc(50dvh - 168px));
+  }
+  #cart h2 {
+    font-size: clamp(18px, 5.4vw, 24px);
+  }
+  #cart .empty p {
+    font-size: clamp(14px, 3.95vw, 18px);
+    margin: 8px 0 36px;
+  }
+  #cart .choose {
+    font-size: 17px;
+    height: 54px;
+  }
+  #cart .row span {
+    width: 100%;
+  }
+  #cart .row {
+    gap: 8px;
+  }
+}
+#cart .bag-notice {color:#784f42;margin:0 0 16px;font-weight:500;line-height:1.55}
+#cart .bag-line {display:grid;grid-template-columns:clamp(80px,10vw,136px) 1fr auto;align-items:center;gap:22px;padding:24px 0;border-bottom:1px solid #d9c2b6}
+#cart .bag-line img {display:block;width:100%;aspect-ratio:1;object-fit:contain;background:white}
+#cart .bag-line strong {line-height:1.42;overflow-wrap:anywhere;font-weight:500}
+#cart .bag-line b {font-weight:500;white-space:nowrap}
+#cart .bag-controls {display:flex;align-items:center;font-size:16px;margin-top:14px}
+#cart .bag-controls button,#cart .bag-controls span {display:grid;place-items:center;width:38px;height:38px;box-sizing:border-box;border:1px solid #bc998e}
+#cart .bag-controls span {border-inline:none}
+#cart .bag-controls button:last-child {margin-left:12px;width:48px;border:0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#cart .bag-controls button:enabled:is(:hover,:focus-visible) {color:white;background:#C09182}
+#cart .bag-controls button:disabled {opacity:.45;cursor:default}
+@media(max-width:650px){
+ #cart .basket {padding:24px 0}
+ #cart .bag-line {grid-template-columns:24% minmax(0,1fr);gap:10px 12px;font-size:15px}
+ #cart .bag-line img {grid-row:1/3;align-self:start}
+ #cart .bag-line b {grid-column:2}
+ #cart .bag-controls button,#cart .bag-controls span {width:34px;height:34px}
+ #cart .bag-controls button:last-child {width:36px;margin-left:6px}
+ #cart .bag-notice {font-size:15px}
+}
+
+#cart .cart-actions {display:grid;grid-template-columns:1fr 2fr 2fr;gap:12px}
+#cart .cart-actions .buy {display:grid;place-items:center;background:#C09182;color:white;border-color:#C09182;box-sizing:border-box}
+#cart .cart-actions .buy:is(:hover,:focus-visible) {background:#80584c;border-color:#80584c}
+#cart .review-title {padding:0 0 22px}
+@media(max-width:480px){#cart .cart-actions {gap:8px} #cart .cart-actions .choose{font-size:14px;height:48px}}
+
+#cart .undo-clear {display:block;margin:12px auto 0;min-height:44px;color:#745249;font:500 16px Paperlogy,sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+  #cart .cart-actions {grid-template-columns:.8fr 1.25fr 1.25fr;gap:6px}
+  #cart .cart-actions .choose {font-size:clamp(13px,3.6vw,16px);padding:0;white-space:nowrap}
+}

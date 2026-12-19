@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GTM Cosmetics — 소대성 포트폴리오</title>
+<link rel="stylesheet" href="style.css">
+<body id="top">
+<header><a class="logo" href="#top"><svg viewBox="-18 -18 36 36" width="32" height="32" aria-hidden="true"><path id="ray" d="M-2 -17H2L1 0 2 17H-2L-1 0Z"/><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(150)"/></svg>Daeseong So</a>
+<nav id="links"><a href="#overview">Overview</a><a href="#structure">Structure</a><a href="#design">Design</a><a href="#screens">Screens</a></nav>
+<a class="visit" href="site/index.html" target="_blank" rel="noopener">Live Site <span>↗</span></a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="메뉴 열기">☰</button></header>
+<main>
+<section class="hero">
+<img src="0.webp" alt="피디렌자 크림" class="on" fetchpriority="high"><img src="1.webp" alt="멜라듀얼 크림"><img src="2.webp" alt="펩티큘 앰플">
+<div class="intro"><div class="label"><i></i>WEB DESIGN &nbsp; / &nbsp; 2026</div>
+<h1>GTM<br><em>Cosmetics</em></h1>
+<p>지티엠 코스메틱스 자사몰 리디자인</p></div>
+<div class="controls"><button aria-label="이전 이미지">←</button><button aria-label="다음 이미지">→</button><small>01</small><div><b></b></div>03</div>
+<a class="down" href="#overview">SCROLL DOWN <span>↓</span></a>
+</section>
+<section id="overview" class="wrap">
+<div class="label">01　/　PROJECT OVERVIEW</div>
+<div class="split"><h2>처음 방문한 고객은<br>어떻게 제품을 고를까?</h2><div><p>기존 자사몰에서는 브랜드 소개와 리뉴얼 소식을 지나야 제품 라인업을 볼 수 있었습니다. 첫 화면에서 대표 제품으로 바로 이동하고, 성분명이 낯선 고객도 피부 고민을 기준으로 제품을 찾을 수 있도록 구성했습니다.</p>
+<h3>My Approach</h3><p>UI/UX 설계와 디자인을 직접 진행하고 AI를 활용해 웹사이트를 구현했습니다. 인터랙션을 설계하고 PC와 모바일에서 화면을 검수하며 레이아웃을 조정했습니다.</p></div></div>
+</section>
+<section class="wrap" id="structure"><div class="label">02　/　INFORMATION ARCHITECTURE</div>
+<h2>제품을 먼저 보여주고, 탐색은 더 쉽게</h2>
+<div class="pair"><div><h3>기존 자사몰</h3><ol><li>브랜드 메인</li><li>리뉴얼 소식</li><li>제품 라인업</li><li>원료 소개</li><li>SNS</li></ol></div>
+<div><h3>리디자인　/　주요 콘텐츠 구성</h3><ol><li>제품 배너와 상세 페이지 바로가기</li><li>대표 제품과 가격</li><li>피부 고민별 탐색</li><li>스킨케어 경험과 성분 소개</li><li>브랜드 인증과 제조 역량</li></ol></div></div></section>
+<section class="wrap" id="design"><div class="label">03　/　DESIGN SYSTEM</div>
+<div class="split"><div><h2>피디렌자의 색을<br>브랜드 경험으로</h2><p>주력 라인인 피디렌자 패키지의 피치 톤을 배경과 강조색에 담았습니다. 차분한 브라운을 더해 제품의 따뜻하고 고급스러운 인상을 화면에서도 이어갔습니다.</p></div><div>
+<div class="palette"><div>#FFF4ED</div><div>#C09182</div><div>#745249</div><div>#515151</div></div>
+<div class="type">나눔명조 <small>400 · 700</small></div><div class="type">Paperlogy <small>300 · 400 · 500 · 600 · 700</small></div></div></div></section>
+<section class="wrap" id="screens"><div class="label">04　/　RESPONSIVE DESIGN</div>
+<h2>화면으로 보는 제품 탐색 과정</h2><div class="tabs"><button aria-pressed="true">메인</button><button aria-pressed="false">제품 목록</button><button aria-pressed="false">제품 상세</button></div>
+<p aria-live="polite" id="caption">첫 화면의 제품 버튼을 누르면 해당 제품의 상세 페이지로 바로 이동합니다.</p>
+<div class="gallery"><img src="home.webp" alt="메인 PC 화면" loading="lazy"><img src="mobile.webp" alt="메인 모바일 화면" loading="lazy"></div>
+</section></main>
+<footer><a href="site/index.html" target="_blank" rel="noopener">View Live Site ↗</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+let current=0
+function slide(step){
+current=(current+step+3)%3
+all('.hero img').forEach((im,i)=>{im.classList.toggle('on',current===i);im.setAttribute('aria-hidden',i!==current)})
+q('.hero').classList.toggle('dark',current===1)
+q('.controls small').textContent='0'+(current+1)
+q('.controls b').style.width=(current+1)*100/3+'%'
+}
+all('.controls button').forEach((el,i)=>el.onclick=()=>slide(i?1:-1))
+const menu=q('#menu')
+function toggle(open){q('nav').classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'×':'☰';menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기')}
+menu.onclick=()=>toggle(!q('nav').classList.contains('open'))
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}
+const shots=[['home','mobile',q('#caption').textContent],['shop','list','피부 유형과 고민을 필터로 선택해 제품 목록을 좁힐 수 있습니다.'],['detail','item','제품의 가격과 옵션을 확인하고 추가 상품과 수량을 선택할 수 있습니다.']]
+all('.tabs button').forEach((el,i)=>el.onclick=()=>{
+all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b===el))
+q('#caption').textContent=shots[i][2]
+all('.gallery img').forEach((im,j)=>{im.src=shots[i][j]+'.webp';im.alt=el.textContent+(j?' 모바일':' PC')+' 화면'})
+})
+</script></body></html>

@@ -1,0 +1,48 @@
+.ritual {
+  container-type:inline-size;
+  padding:0 max(6.25%, (100% - 1680px)/2) 200px;
+  background:#FFF4ED;
+}
+.ritual-layout {
+  --u:calc(100cqw / 1680);
+  --rose:#C09182;
+  display:grid;
+  grid-template-columns:958fr 722fr;
+  color:#fff;
+  background:var(--rose);
+}
+.ritual img {display:block;width:100%;height:auto}
+.ritual-copy {
+  position:relative;
+  text-align:center;
+  font:400 calc(24 * var(--u))/normal Paperlogy,sans-serif;
+}
+.ritual-copy > * {position:absolute;left:0;right:0;margin:0 auto}
+.ritual-copy p:first-child {top:calc(207.5 * var(--u));font-weight:500}
+.ritual-copy h2 {
+  top:calc(243.5 * var(--u));
+  font:700 calc(40 * var(--u))/normal NanumMyeongjo,serif;
+  letter-spacing:.025em;
+}
+.ritual-copy p:last-of-type {
+  top:calc(309.5 * var(--u));font-size:calc(20 * var(--u));font-weight:300;letter-spacing:.05em;
+}
+.ritual-copy a {
+  top:calc(386.5 * var(--u));
+  display:grid;place-items:center;
+  width:calc(360 * var(--u));height:calc(60 * var(--u));
+  box-sizing:border-box;
+  border:1px solid white;
+  background:var(--rose);color:white;text-decoration:none;
+  transition:background-color .3s,color .3s;
+}
+.ritual-copy a:is(:hover,:focus-visible,:active) {background:white;color:var(--rose)}
+@media(max-width:900px){
+  .ritual {padding:0 7% 72px}
+  .ritual-layout {grid-template-columns:1fr}
+  .ritual-copy {padding:44px 8px; font-size:clamp(13px,3vw,19px)}
+  .ritual-copy > * {position:static}
+  .ritual-copy h2 {font-size:min(5vw,36px);margin:10px auto}
+  .ritual-copy p:last-of-type {font-size:clamp(12px,2.5vw,16px);letter-spacing:.02em}
+  .ritual-copy a {width:15em;height:3em;min-height:44px;margin-top:28px}
+}

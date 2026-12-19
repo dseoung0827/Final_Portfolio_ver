@@ -1,0 +1,44 @@
+.solution-page{background:#FFF4ED}
+.solution-page .gtm{border-bottom:1px solid #ffffff99}
+#solution{font:400 clamp(16px,1.56vw,30px)/1.4 Paperlogy,sans-serif;color:#515151;display:flex;flex-direction:column;gap:200px;padding-bottom:200px;word-break:keep-all}
+#solution a{color:inherit;text-decoration:none}
+#solution :is(h1,h2,p){margin:0;font:inherit}
+#solution :is(section,.cover>div){width:var(--gtm-width);margin-inline:auto}
+#solution .cover{position:relative;isolation:isolate;background:#514948;color:white;display:flex;height:clamp(350px,calc(100vw * 500 / 1920),500px);flex:none;box-sizing:border-box;padding-top:100px}
+#solution nav{font:500 14px Paperlogy,sans-serif;margin-bottom:4vw}
+#solution nav a:hover{text-decoration:underline}
+#solution .row{display:flex;justify-content:space-between;align-items:center}
+#solution h1{font:400 clamp(35px,3.75vw,72px)/1 NanumMyeongjo,serif;letter-spacing:.045em}
+#solution .cover p{text-align:right;font-size:max(15px,.8em)}
+#solution .cover>div{margin-block:auto}
+#solution h2{font-weight:500}
+#solution :is(.trio,.picks){display:grid;grid-template-columns:repeat(3,1fr);margin-top:min(2.24vw,43px)}
+#solution img{display:block;width:100%;margin-bottom:.5em}
+#solution .trio p{margin-top:.6em}
+#solution .picks{grid-template-columns:repeat(4,1fr);gap:calc(100% / 84);font:500 clamp(14px,1.15vw,22px)/1.4 Paperlogy,sans-serif}
+#solution .picks img{background:white;margin-bottom:1.1em}
+#solution small{display:block;margin-top:.35em;font:400 max(13px,.8em)/1.55 Paperlogy,sans-serif}
+#solution .all{border:1px solid;padding:.42em 0;width:21.5%;text-align:center;font-size:max(13px,.8em);transition:.3s}
+#solution .all:hover{background:#C09182;color:white;border-color:#C09182}
+#solution .picks a:hover img{outline:1px solid #C09182}
+#solution .related a{position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;aspect-ratio:4/5;background:#312625;color:white}
+#solution .related img{position:absolute;height:100%;object-fit:cover;transition:transform .6s;margin:0}
+#solution .related a:hover img{transform:scale(1.035)}
+#solution .related span{position:relative;font:400 min(2.15vw,41px) NanumMyeongjo,serif;letter-spacing:.04em}
+#solution .related small{font-size:max(13px,.55em);letter-spacing:0}
+#solution .related b{position:absolute;bottom:11%;font:500 max(11px,.67em) Paperlogy,sans-serif}
+#solution .cover .banner-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;margin:0;z-index:-1}
+@media(max-width:760px){
+#solution .cover .row{display:block}
+#solution .cover p{text-align:left;margin-top:20px}
+#solution nav{font-size:12px;margin-bottom:32px}
+#solution h1{font-size:8vw}
+#solution .trio{grid-template-columns:1fr;gap:28px}
+#solution .picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;overflow-wrap:anywhere}
+#solution .all{width:30%}
+#solution .related a{aspect-ratio:4/5}
+#solution .related span{font-size:6vw}
+#solution :is(.trio,.picks){margin-top:20px}
+}
+
+#solution .trio:not(.related) img{aspect-ratio:560/500;object-fit:cover;object-position:center}

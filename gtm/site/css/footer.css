@@ -1,0 +1,29 @@
+.gtm-footer{background:#bf9082;color:white;font:500 min(1.042vw,20px)/1.75 Paperlogy,sans-serif;padding:5.94em 6.25% 5.65em;display:grid;grid-template-columns:1fr 15em;gap:2em;max-width:none}
+.gtm-footer a{color:inherit;text-decoration:none}
+.gtm-footer a:hover{text-decoration:underline}
+.gtm-footer .brand-mark{display:block;width:7.5em;margin-bottom:2em}
+.gtm-footer .legal{display:flex;gap:2em;font-size:.8em;margin-bottom:2em}
+.gtm-footer small{display:block;margin-top:2.65em;font-size:.8em}
+.gtm-footer .contact{text-align:right;font-weight:300}
+.gtm-footer .locale{border:1px solid white;text-align:center;font-size:.85em;line-height:3.5;margin-bottom:3.22em;font-weight:500}
+.gtm-footer .numbers{font-size:1.2em;line-height:1.5;margin-bottom:.25em;font-weight:400}
+.gtm-footer .social{display:flex;justify-content:flex-end;gap:.5em;margin-top:.9em}
+.gtm-footer .social img{width:2em;height:2em;object-fit:contain}
+@media(max-width:1150px){
+.gtm-footer{font-size:14px;padding-block:60px;word-break:keep-all;overflow-wrap:anywhere}
+}
+@media(max-width:850px){
+.gtm-footer{grid-template-columns:100%;padding-block:44px;font-size:13px}
+.gtm-footer .contact{text-align:left}
+.gtm-footer .locale{max-width:210px;margin-bottom:1.6em}
+.gtm-footer .social{justify-content:flex-start}
+.gtm-footer .legal{gap:1.3em;font-size:.92em;flex-wrap:wrap}
+}
+.gtm-footer .locale{position:relative;z-index:3}
+.locale button{display:block;position:relative;width:100%;font:inherit;color:inherit;background:transparent;cursor:pointer;padding:0 1.5em;text-align:center;border:0}
+.locale>button:after{content:"";position:absolute;right:1em;top:47%;width:.45em;height:.45em;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(-45deg)}
+.locale>button[aria-expanded=true]:after{transform:rotate(135deg);top:40%}
+#language-options{position:absolute;bottom:100%;left:-1px;right:-1px;background:#fffaf7;color:#70483e;box-shadow:0 -6px 22px #44231b21;line-height:1.4}
+#language-options button{min-height:max(44px,3em);padding:.6em 1em;font-size:max(13px,1em)}
+#language-options button[aria-pressed=true]{font-weight:700;background:#f6eae5}
+#language-options button:is(:hover,:focus-visible){background:#996b5e;color:white}
