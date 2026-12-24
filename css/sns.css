@@ -182,7 +182,7 @@
     }
 
 
-.sns{background:#f4f3f1;--radius:3px;--ink:#201f22;--muted:#716f72}
+body.sns{background:#f4f3f1;--radius:3px;--ink:#201f22;--muted:#716f72}
 .sns main{max-width:1440px}
 .sns .projects{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
 .card{text-align:left;align-self:start;container-type:inline-size}

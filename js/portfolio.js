@@ -11,6 +11,9 @@ function play(){
  finish()
  root.classList.add('playing')
  window.scrollTo(0,0)
+ cv.style.width='100%'
+ cv.style.height='100%'
+ cv.style.clipPath='none'
  intro.style.background='black'
  intro.hidden=false
  draw(0)
@@ -18,10 +21,11 @@ function play(){
  function tick(now){
  const t=Math.max(0,(now-start)/1000)
  draw(t)
- if(t>1.65)intro.style.background='white'
+
  if(t<2.5){raf=requestAnimationFrame(tick);return}
  const rect=logo.getBoundingClientRect(),base=cv.getBoundingClientRect()
- const factor=rect.width/(980*base.width/1920)
+ const factor=rect.width/(980*frameScale)
+ cv.style.clipPath='inset('+Math.max(0,base.height/2-76*frameScale)+'px '+Math.max(0,base.width/2-500*frameScale)+'px)'
  const dx=rect.left+rect.width/2-innerWidth/2,dy=rect.top+rect.height/2-innerHeight/2+6*rect.width/980
  root.classList.add('landing')
  root.classList.remove('playing')

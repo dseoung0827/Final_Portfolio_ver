@@ -160,7 +160,8 @@ const catalog={
   {
    "name": "GS25 × 메이플스토리",
    "group": "PRODUCT DETAIL",
-   "cover": "../art/gs25-cover.jpg",
+   "cover": "../art/gs25board-cover.jpg",
+   "detailCover": "../art/gs25-cover.jpg",
    "parts": [
     "../art/maple-detail-0.jpg",
     "../art/maple-detail-1.jpg",
@@ -188,7 +189,7 @@ const catalog={
      "../art/maple-end.jpg"
     ]
    },
-   "detailCover": "../art/gs25board-cover.jpg",
+   "deckCover": "../art/gs25board-cover.jpg",
    "deck": "presentation.html?work=gs25"
   },
   {

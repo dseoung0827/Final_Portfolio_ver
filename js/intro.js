@@ -5,12 +5,27 @@ const namePaths=group(a,[1,4,7,9,11,13,16,18,20]),titlePaths=group(b,[1,4,7,10,1
 const outer=new Path2D(b[21]),inner=new Path2D(b[22]),cv=document.querySelector('canvas'),c=cv.getContext('2d',{alpha:false});
 const ease=u=>u<=0?0:u>=1?1:u*u*u*(10-15*u+6*u*u);
 function disc(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+// Keep the lettering in design coordinates but paint the entire viewport.
+let frameScale = 1
 function draw(t){t*=1.26;
+const w=cv.parentElement.clientWidth, h=cv.parentElement.clientHeight
+if (!w || !h) return
+const density=Math.min(window.devicePixelRatio||1,2,Math.sqrt(4200000/(w*h)))
+const pw=Math.round(w*density), ph=Math.round(h*density)
+if(cv.width!==pw)cv.width=pw
+if(cv.height!==ph)cv.height=ph
+frameScale=Math.min(w*(w<=660?1.65:1)/1920,h/1080)
+const reach=Math.hypot(w/(2*frameScale)+429.85,h/(2*frameScale)+5.85)+3
+
 const E=(s,d)=>ease((t-s)/d)
-c.fillStyle='#000';c.fillRect(0,0,1920,1080)
+c.resetTransform()
+c.fillStyle='#000';c.fillRect(0,0,pw,ph)
+c.translate(pw/2,ph/2)
+c.scale(frameScale*pw/w,frameScale*ph/h)
+c.translate(-960,-540)
 function word(paths,start,step,dur,exit){
  c.save();c.beginPath();c.rect(0,468,1920,132);c.clip();c.fillStyle=exit?'white':'black'
- paths.forEach((path,i)=>{let v=E(start+(paths.length-i-1)*step,dur);c.setTransform(1,0,0,1,0,(exit?v:v-1)*134+(exit&&i===8?press*7:0));c.fill(path)})
+ paths.forEach((path,i)=>{let v=E(start+(paths.length-i-1)*step,dur);c.save();c.translate(0,(exit?v:v-1)*134+(exit&&i===8?press*7:0));c.fill(path);c.restore()})
  c.restore()
 }
 const press=E(.65,.05)-E(.70,.10)
@@ -20,7 +35,7 @@ const x=1516-52*u*u-74.15*(1-(1-v1)**2)
 const y=418.5+37.5*u*u+10*press+78.15*v1-416*v1*(1-v1)
 const r=15+45*E(1.11,.27)
 if(press){c.save();c.translate(x,y);c.scale(1+.19*press,1-.2*press);disc(0,0,r,'white');c.restore()}
-else disc(x,y,r+1500*E(1.34,.86),'white')
+else disc(x,y,r+(reach-60)*E(1.34,.86),'white')
 if(t>1.34){
  const v=E(1.34,.30),hole=E(1.53,.40)
  c.save();c.translate(1389.85,534.15);c.scale(v,v);c.translate(-1389.85,-534.15);c.fillStyle='black';c.fill(outer)
